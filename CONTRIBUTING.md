@@ -36,6 +36,10 @@ A connection to a particular service (CRM, ad platform, SMS carrier) is usually 
 
 The code conventions are in [AGENTS.md](AGENTS.md).
 
+## Dependencies
+
+Updates come from Dependabot and are reviewed weekly: see [docs/dependency-review.md](docs/dependency-review.md).
+
 ## License of contributions
 
 The project is [Apache-2.0](LICENSE). What you submit is licensed under the same terms (section 5 of the license).

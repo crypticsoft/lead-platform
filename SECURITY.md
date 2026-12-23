@@ -36,6 +36,10 @@ per customer.
 - Plugins are code that runs inside the engine with full access. Load only ones you have read.
 - You are responsible for consent and messaging law where your leads are.
 
+## Dependencies
+
+Updates are held to the checks in [docs/dependency-review.md](docs/dependency-review.md).
+
 ## Reporting a problem
 
 Please do not open a public issue. Use GitHub's private vulnerability reporting (the repository's **Security** tab).
