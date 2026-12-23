@@ -6,6 +6,8 @@ updates:
     directory: "/" # the pnpm workspace root, with its lockfile
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7 # let a bad release be caught before we see it
     groups:
       minor-and-patch:
         patterns: ["*"]
@@ -14,3 +16,5 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
