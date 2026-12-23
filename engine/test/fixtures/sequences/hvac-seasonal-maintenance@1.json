@@ -1,0 +1,32 @@
+{
+  "key": "hvac-seasonal-maintenance",
+  "version": 1,
+  "name": "HVAC seasonal maintenance",
+  "purpose": "seasonal",
+  "vertical": "hvac",
+  "stopOn": [
+    "replied",
+    "booked",
+    "unsubscribed"
+  ],
+  "steps": [
+    {
+      "id": "season-email",
+      "wait": {
+        "after": "PT5M"
+      },
+      "channel": "email",
+      "template": "seasonal-maintenance",
+      "label": "Seasonal tune-up email"
+    },
+    {
+      "id": "season-sms",
+      "wait": {
+        "after": "P3D"
+      },
+      "channel": "sms",
+      "template": "seasonal-maintenance",
+      "label": "Tune-up reminder text"
+    }
+  ]
+}

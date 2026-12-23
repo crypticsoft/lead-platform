@@ -1,0 +1,7 @@
+{
+  "name": "@lead-platform/packs",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "description": "Immutable, hashed content packs with golden fixtures. Data only: no code, no dependencies."
+}

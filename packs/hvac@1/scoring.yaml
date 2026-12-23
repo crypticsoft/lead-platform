@@ -1,0 +1,6 @@
+id: hvac@1
+extends: generic@1
+params:
+  thresholds: { hot: 78, warm: 58, cool: 35, rejected: 0 }
+  emergencyKeywords: [no ac, no heat, furnace out, compressor, refrigerant leak]
+  serviceArea: ['85326', '85396', '85338', '85340', '85355', '85395']   # example values; a tenant overlay replaces them

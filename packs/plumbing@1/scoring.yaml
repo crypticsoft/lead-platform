@@ -1,0 +1,6 @@
+id: plumbing@1
+extends: generic@1
+params:
+  thresholds: { hot: 76, warm: 57, cool: 35, rejected: 0 }
+  emergencyKeywords: [burst pipe, leak, flood, water heater, sewer backup]
+  serviceArea: ['43201', '43202', '43204', '43206', '43209', '43211']   # example values; a tenant overlay replaces them

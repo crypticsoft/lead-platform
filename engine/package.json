@@ -1,0 +1,28 @@
+{
+  "name": "@lead-platform/engine",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lead-platform-engine": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@lead-platform/adapters": "workspace:*",
+    "@lead-platform/contracts": "workspace:*",
+    "@lead-platform/kernel": "workspace:*",
+    "postgres": "^4.3.0",
+    "yaml": "^2.8.0"
+  }
+}

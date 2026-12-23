@@ -1,0 +1,42 @@
+{
+  "key": "hvac-no-show-recovery",
+  "version": 1,
+  "name": "HVAC no-show recovery",
+  "purpose": "no_show_recovery",
+  "vertical": "hvac",
+  "stopOn": [
+    "replied",
+    "booked",
+    "unsubscribed",
+    "lead_closed"
+  ],
+  "steps": [
+    {
+      "id": "rebook-sms",
+      "wait": {
+        "after": "PT30M"
+      },
+      "channel": "sms",
+      "template": "no-show-recovery",
+      "label": "Text 30 minutes after the miss"
+    },
+    {
+      "id": "rebook-email",
+      "wait": {
+        "after": "P1D"
+      },
+      "channel": "email",
+      "template": "no-show-recovery",
+      "label": "Email the next day"
+    },
+    {
+      "id": "rebook-sms-2",
+      "wait": {
+        "after": "P2D"
+      },
+      "channel": "sms",
+      "template": "no-show-recovery",
+      "label": "Final text on day 3"
+    }
+  ]
+}

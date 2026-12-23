@@ -1,0 +1,515 @@
+{
+  "id": "b2b_enterprise_demo",
+  "version": "3.2.0",
+  "name": "Enterprise Platform – Book a Demo",
+  "vertical": "b2b_saas",
+  "locale": "en-US",
+  "defaultCountryCallingCode": "1",
+  "fields": [
+    {
+      "key": "full_name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "pii": "contact",
+      "min": 2,
+      "max": 120
+    },
+    {
+      "key": "work_email",
+      "label": "Work email",
+      "type": "email",
+      "required": true,
+      "pii": "contact",
+      "description": "Corporate email address of the requester."
+    },
+    {
+      "key": "company",
+      "label": "Company",
+      "type": "text",
+      "required": true,
+      "pii": "none",
+      "max": 160
+    },
+    {
+      "key": "company_size",
+      "label": "Company size",
+      "type": "enum",
+      "required": true,
+      "pii": "none",
+      "options": [
+        {
+          "value": "1_49",
+          "label": "1–49"
+        },
+        {
+          "value": "50_249",
+          "label": "50–249"
+        },
+        {
+          "value": "250_999",
+          "label": "250–999"
+        },
+        {
+          "value": "1000_plus",
+          "label": "1,000+"
+        }
+      ]
+    },
+    {
+      "key": "role",
+      "label": "Role",
+      "type": "enum",
+      "required": true,
+      "pii": "none",
+      "options": [
+        {
+          "value": "exec",
+          "label": "C-level / VP"
+        },
+        {
+          "value": "director",
+          "label": "Director"
+        },
+        {
+          "value": "manager",
+          "label": "Manager"
+        },
+        {
+          "value": "ic",
+          "label": "Individual contributor"
+        },
+        {
+          "value": "student",
+          "label": "Student"
+        }
+      ]
+    },
+    {
+      "key": "seats",
+      "label": "Estimated seats",
+      "type": "number",
+      "required": false,
+      "pii": "none",
+      "min": 1,
+      "max": 1000000
+    },
+    {
+      "key": "timeline",
+      "label": "Purchase timeline",
+      "type": "enum",
+      "required": true,
+      "pii": "none",
+      "options": [
+        {
+          "value": "now",
+          "label": "This quarter"
+        },
+        {
+          "value": "next_q",
+          "label": "Next quarter"
+        },
+        {
+          "value": "later",
+          "label": "6+ months"
+        },
+        {
+          "value": "researching",
+          "label": "Just researching"
+        }
+      ]
+    },
+    {
+      "key": "integrations",
+      "label": "Systems to integrate",
+      "type": "multi_enum",
+      "required": false,
+      "pii": "none",
+      "options": [
+        {
+          "value": "salesforce",
+          "label": "Salesforce"
+        },
+        {
+          "value": "sap",
+          "label": "SAP"
+        },
+        {
+          "value": "workday",
+          "label": "Workday"
+        },
+        {
+          "value": "snowflake",
+          "label": "Snowflake"
+        }
+      ]
+    },
+    {
+      "key": "use_case",
+      "label": "What are you trying to solve?",
+      "type": "longtext",
+      "required": false,
+      "pii": "none",
+      "max": 2000
+    }
+  ],
+  "consent": [
+    {
+      "id": "contact",
+      "purpose": "contact",
+      "required": true,
+      "textVersion": "2026-09",
+      "text": "I agree to be contacted about my demo request per the Privacy Policy.",
+      "regimes": [
+        "gdpr",
+        "ccpa"
+      ]
+    },
+    {
+      "id": "marketing",
+      "purpose": "marketing",
+      "required": false,
+      "textVersion": "2026-09",
+      "text": "Send me product news and event invitations. Unsubscribe anytime.",
+      "regimes": [
+        "gdpr",
+        "casl"
+      ]
+    }
+  ],
+  "compliance": {
+    "regimes": [
+      "gdpr",
+      "ccpa",
+      "casl"
+    ],
+    "retentionDays": 730
+  },
+  "scoring": {
+    "combine": "points",
+    "max": 100,
+    "terms": [
+      {
+        "id": "size_enterprise",
+        "cases": [
+          {
+            "when": {
+              "fields.company_size": {
+                "eq": "1000_plus"
+              }
+            },
+            "value": 30,
+            "reason": "Enterprise headcount"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "size_mid",
+        "cases": [
+          {
+            "when": {
+              "fields.company_size": {
+                "in": [
+                  "250_999"
+                ]
+              }
+            },
+            "value": 20,
+            "reason": "Mid-market headcount"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "role_buyer",
+        "cases": [
+          {
+            "when": {
+              "fields.role": {
+                "in": [
+                  "exec",
+                  "director"
+                ]
+              }
+            },
+            "value": 20,
+            "reason": "Economic buyer or champion"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "timeline_now",
+        "cases": [
+          {
+            "when": {
+              "fields.timeline": {
+                "eq": "now"
+              }
+            },
+            "value": 25,
+            "reason": "Active buying cycle"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "timeline_next",
+        "cases": [
+          {
+            "when": {
+              "fields.timeline": {
+                "eq": "next_q"
+              }
+            },
+            "value": 12,
+            "reason": "Near-term buying cycle"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "seats_large",
+        "cases": [
+          {
+            "when": {
+              "fields.seats": {
+                "gte": 500
+              }
+            },
+            "value": 10,
+            "reason": "500+ seats"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "integration_fit",
+        "cases": [
+          {
+            "when": {
+              "fields.integrations": {
+                "contains": "salesforce"
+              }
+            },
+            "value": 5,
+            "reason": "Core integration fit"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "free_mail_penalty",
+        "cases": [
+          {
+            "when": {
+              "derived.isFreeMail": {
+                "eq": true
+              }
+            },
+            "value": -25,
+            "reason": "Personal email domain"
+          }
+        ],
+        "default": 0
+      }
+    ],
+    "disqualifiers": [
+      {
+        "id": "student",
+        "when": {
+          "fields.role": {
+            "eq": "student"
+          }
+        },
+        "reasonCode": "DQ_NOT_BUYER",
+        "severity": "hard"
+      },
+      {
+        "id": "disposable",
+        "when": {
+          "flags.disposable_email": {
+            "eq": true
+          }
+        },
+        "reasonCode": "DQ_DISPOSABLE_EMAIL",
+        "severity": "hard"
+      },
+      {
+        "id": "agent_freemail",
+        "when": {
+          "all": [
+            {
+              "flags.agent_submitted": {
+                "eq": true
+              }
+            },
+            {
+              "derived.isFreeMail": {
+                "eq": true
+              }
+            }
+          ]
+        },
+        "reasonCode": "DQ_REVIEW_AGENT_FREEMAIL",
+        "severity": "soft"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "hot",
+        "min": 70
+      },
+      {
+        "id": "warm",
+        "min": 40
+      },
+      {
+        "id": "cold",
+        "min": 0
+      }
+    ],
+    "enrichment": {
+      "enabled": true,
+      "maxAdjustment": 10,
+      "minConfidence": 0.7,
+      "allowedFields": [
+        "company",
+        "company_size",
+        "role",
+        "timeline",
+        "integrations"
+      ]
+    }
+  },
+  "sla": [
+    {
+      "id": "p1",
+      "firstResponseMinutes": 5,
+      "businessHoursOnly": false,
+      "escalateTo": "sales_manager"
+    },
+    {
+      "id": "p2",
+      "firstResponseMinutes": 240,
+      "businessHoursOnly": true
+    },
+    {
+      "id": "p3",
+      "firstResponseMinutes": 2880,
+      "businessHoursOnly": true
+    }
+  ],
+  "routing": {
+    "destinations": [
+      {
+        "id": "ent_ae_pod",
+        "kind": "sales_pod",
+        "label": "Enterprise AE pod",
+        "slaTier": "p1",
+        "target": {
+          "type": "crm_queue",
+          "ref": "queue:ent-ae"
+        }
+      },
+      {
+        "id": "ent_calendar",
+        "kind": "calendar",
+        "label": "Book with Enterprise AE",
+        "slaTier": "p1",
+        "target": {
+          "type": "calendar",
+          "ref": "cal:ent-ae-roundrobin"
+        }
+      },
+      {
+        "id": "mm_sdr",
+        "kind": "sales_pod",
+        "label": "Mid-market SDR",
+        "slaTier": "p2",
+        "target": {
+          "type": "crm_queue",
+          "ref": "queue:mm-sdr"
+        }
+      },
+      {
+        "id": "nurture",
+        "kind": "nurture",
+        "label": "Nurture sequence",
+        "slaTier": "p3",
+        "target": {
+          "type": "email_sequence",
+          "ref": "seq:enterprise-nurture"
+        }
+      },
+      {
+        "id": "review",
+        "kind": "manual_review",
+        "label": "RevOps review",
+        "slaTier": "p2",
+        "target": {
+          "type": "crm_queue",
+          "ref": "queue:revops-review"
+        }
+      },
+      {
+        "id": "reject",
+        "kind": "reject",
+        "label": "Rejected",
+        "target": {
+          "type": "none",
+          "ref": ""
+        }
+      }
+    ],
+    "rules": [
+      {
+        "id": "hot_now_calendar",
+        "when": {
+          "all": [
+            {
+              "derived.tier": {
+                "eq": "hot"
+              }
+            },
+            {
+              "fields.timeline": {
+                "eq": "now"
+              }
+            }
+          ]
+        },
+        "destination": "ent_calendar",
+        "reasonCode": "RT_HOT_ACTIVE_SELF_BOOK"
+      },
+      {
+        "id": "hot_pod",
+        "when": {
+          "derived.tier": {
+            "eq": "hot"
+          }
+        },
+        "destination": "ent_ae_pod",
+        "reasonCode": "RT_HOT_AE"
+      },
+      {
+        "id": "warm_sdr",
+        "when": {
+          "derived.tier": {
+            "eq": "warm"
+          }
+        },
+        "destination": "mm_sdr",
+        "reasonCode": "RT_WARM_SDR"
+      }
+    ],
+    "fallback": "nurture"
+  },
+  "antiAbuse": {
+    "honeypotField": "website_url_confirm",
+    "minFillMs": 2500,
+    "disposableEmail": "flag",
+    "maxPerIpPerHour": 10
+  }
+}

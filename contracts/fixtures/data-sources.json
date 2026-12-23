@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "sources": [
+    { "id": "form.web", "kind": "A", "adapterKind": "source", "label": "Web form and browser SDK", "storage": "raw", "allowedUses": ["score", "route", "text", "email", "call", "export", "ad_upload"], "reviewed": true, "notes": "First-party submission; texting and calls still require recorded consent." },
+    { "id": "lookup.dns_mx", "kind": "B", "adapterKind": "lookup", "label": "DNS MX check", "storage": "derived_only", "allowedUses": ["score", "route"], "reviewed": true },
+    { "id": "lookup.phone_line_type", "kind": "B", "adapterKind": "lookup", "label": "Phone line type", "storage": "derived_only", "allowedUses": ["score", "route"], "reviewed": false, "notes": "Provider not chosen yet." },
+    { "id": "enrich.firmographics", "kind": "C", "adapterKind": "lookup", "label": "Firmographic enrichment", "storage": "derived_only", "allowedUses": ["score", "route", "enrich"], "reviewed": false, "notes": "Prospect data may score but cannot be texted or exported." },
+    { "id": "crm.hubspot", "kind": "D", "adapterKind": "destination", "label": "HubSpot CRM", "storage": "raw", "allowedUses": ["export"], "reviewed": false },
+    { "id": "ads.google", "kind": "E", "adapterKind": "destination", "label": "Google Ads conversions", "storage": "none", "allowedUses": ["ad_upload"], "reviewed": false, "notes": "Hashed identifiers and click ids only." },
+    { "id": "ads.meta", "kind": "E", "adapterKind": "destination", "label": "Meta conversions", "storage": "none", "allowedUses": ["ad_upload"], "reviewed": false, "notes": "Hashed identifiers and click ids only." }
+  ]
+}

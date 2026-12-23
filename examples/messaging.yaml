@@ -1,0 +1,35 @@
+# Engine mode with the send gate. Merge into lead-platform.yaml next to `database:` and `sources:` (every source needs a tenant uuid).
+# Copy examples/plugins/twilio-sms.example.mjs into your plugins directory and set `plugins:` to use Twilio; `log` prints masked lines.
+database:
+  url: ${DATABASE_URL}
+
+plugins: ./plugins
+
+messaging:
+  adapter: twilio
+  config:
+    accountSid: ${TWILIO_ACCOUNT_SID}
+    authToken: ${TWILIO_AUTH_TOKEN}
+  from: "+16235550100"
+  webhookSecret: ${TWILIO_AUTH_TOKEN}          # Twilio signs inbound webhooks with the account auth token
+  publicBaseUrl: https://leads.example.com     # set the number's Messaging URL to <publicBaseUrl>/v1/webhooks/sms/inbound
+  unsubscribeSecret: ${UNSUBSCRIBE_SECRET}     # 16+ characters; without it no email is sent
+  numbers:
+    "+16235550100": 11111111-1111-4111-8111-111111111111   # the number texted -> its tenant
+  templates:
+    speed-to-lead-sms: "Hi {{firstName}}, it's {{business}}. Can we get you scheduled today? Reply STOP to opt out."
+  speedToLead:
+    routes: [auto_dispatch]                    # campaign destination ids that get an immediate text
+    template: speed-to-lead-sms
+  tenants:
+    11111111-1111-4111-8111-111111111111:
+      business: Acme HVAC
+      timezone: America/Phoenix                # the fallback when the recipient's ZIP and area code are unknown
+      quietHours: { start: "20:00", end: "08:00" }
+      replyWindowMinutes: 30
+      # emergencyExemption: { approvedBy: "Dana Ruiz, owner" }   # a named person designates it; remove to revoke
+
+# Opt-outs (STOP, email unsubscribe) are passed to destinations that were sent the lead. Webhooks receive
+# `suppression.created` / `suppression.lifted`. To turn it off for one:
+#   destinations:
+#     crm: { kind: webhook, url: "https://crm.example.com/hook", suppressions: false }

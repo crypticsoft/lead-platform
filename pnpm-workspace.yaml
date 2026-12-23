@@ -1,0 +1,10 @@
+packages:
+  - contracts
+  - kernel
+  - adapters
+  - cli
+  - engine
+  - packs
+
+allowBuilds:
+  esbuild: true

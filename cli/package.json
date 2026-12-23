@@ -1,0 +1,20 @@
+{
+  "name": "@lead-platform/cli",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lead-platform": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@lead-platform/contracts": "workspace:*",
+    "@lead-platform/kernel": "workspace:*",
+    "yaml": "^2.8.0"
+  }
+}

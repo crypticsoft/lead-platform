@@ -1,0 +1,27 @@
+{
+  "name": "lead-platform",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "check:deps": "node scripts/check-deps.mjs",
+    "test:pg": "LEAD_PLATFORM_TEST_DATABASE_URL=${LEAD_PLATFORM_TEST_DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:55422/lead_platform_test} vitest run --no-file-parallelism engine/test/pg engine/test/messaging engine/test/work engine/test/booking engine/test/proposals engine/test/actions engine/test/checks engine/test/reply engine/test/suppress engine/test/privacy engine/test/revenue.test engine/test/operations engine/test/conformance",
+    "verify": "pnpm check:deps && pnpm build && pnpm test",
+    "smoke": "node scripts/smoke.mjs",
+    "start:quickstart": "node engine/dist/main.js serve --config examples/quickstart/engine.yaml"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "yaml": "^2.9.1"
+  },
+  "license": "Apache-2.0"
+}

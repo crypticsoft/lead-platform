@@ -1,0 +1,38 @@
+# Add to an engine-mode config (see lead-platform.yaml). `log` sends nothing, so the loop can be tried first;
+# the Google and Meta uploaders are plugins in examples/plugins.
+conversions:
+  currency: USD
+  uploaders:
+    trial:
+      kind: log
+      actions: { qualified: qualified-lead, booked: booked, won: won }
+      windowDays: 90
+    # google:
+    #   kind: google-data-manager
+    #   actions: { qualified: "111111111", won: "222222222" }   # conversion action ids
+    #   requiresConsent: ad_data
+    #   config:
+    #     customerId: "1234567890"
+    #     clientId: ${GOOGLE_CLIENT_ID}
+    #     clientSecret: ${GOOGLE_CLIENT_SECRET}
+    #     refreshToken: ${GOOGLE_REFRESH_TOKEN}
+    #     validateOnly: true
+    # meta:
+    #   kind: meta-capi
+    #   actions: { qualified: QualifiedLead, won: Purchase }
+    #   config: { pixelId: "1234567890", accessToken: "${META_ACCESS_TOKEN}", testEventCode: TEST123 }
+
+outcomes:
+  sources:
+    crm:                                  # POST /v1/outcomes/crm  (JSON from a CRM webhook, or text/csv)
+      tenant: 11111111-1111-4111-8111-111111111111
+      auth: { apiKey: "${OUTCOMES_KEY}" }
+      mapping: { externalId: deal.id, kind: deal.stage, value: deal.amount }
+      kinds: { closedwon: won, closedlost: lost, appointmentscheduled: booked }
+      # destination: hubspot             # which destination's record ids `externalId` holds
+  ownerPhones:                            # may text "won 4500 L-3c4d9e1f" to the tenant's number
+    "+15125550100": 11111111-1111-4111-8111-111111111111
+
+# In a campaign file, what a qualified lead of each tier is worth, in cents:
+#   conversionValues: { byTier: { hot: 15000, warm: 6000 } }
+# Change it through `document.propose` to see the effect on recent leads before approving.

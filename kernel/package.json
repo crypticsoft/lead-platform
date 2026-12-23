@@ -1,0 +1,23 @@
+{
+  "name": "@lead-platform/kernel",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@lead-platform/contracts": "workspace:*",
+    "zod": "^4.0.0",
+    "libphonenumber-js": "^1.12.0"
+  }
+}

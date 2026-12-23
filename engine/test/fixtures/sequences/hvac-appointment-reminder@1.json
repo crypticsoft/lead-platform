@@ -1,0 +1,43 @@
+{
+  "key": "hvac-appointment-reminder",
+  "version": 1,
+  "name": "HVAC appointment reminder",
+  "purpose": "appointment_reminder",
+  "vertical": "hvac",
+  "stopOn": [
+    "replied",
+    "lead_closed"
+  ],
+  "steps": [
+    {
+      "id": "remind-24h-sms",
+      "wait": {
+        "before": "P1D",
+        "anchor": "appointment.start"
+      },
+      "channel": "sms",
+      "template": "appointment-reminder",
+      "label": "24 hours before: text"
+    },
+    {
+      "id": "remind-24h-email",
+      "wait": {
+        "before": "P1D",
+        "anchor": "appointment.start"
+      },
+      "channel": "email",
+      "template": "appointment-reminder",
+      "label": "24 hours before: email"
+    },
+    {
+      "id": "remind-2h-sms",
+      "wait": {
+        "before": "PT2H",
+        "anchor": "appointment.start"
+      },
+      "channel": "sms",
+      "template": "appointment-reminder",
+      "label": "2 hours before: text"
+    }
+  ]
+}

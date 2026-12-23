@@ -1,0 +1,7 @@
+# Engine mode: who may call the actions and the MCP endpoint. Merge into lead-platform.yaml.
+server:
+  adminKey: ${LP_ADMIN_KEY}   # an operator: full reads, its own call is the approval
+  agentKey: ${LP_AGENT_KEY}   # an AI agent: redacted reads, no deciding, texts need a person's approval
+# MCP client config (any client that speaks Streamable HTTP):
+#   url: https://leads.example.com/mcp
+#   headers: { Authorization: "Bearer ${LP_AGENT_KEY}" }

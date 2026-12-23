@@ -1,0 +1,259 @@
+{
+  "description": "Golden plumbing leads (Acme Plumbing, Columbus OH, fictional). `expected.intake` is the core's intake verdict. `expected.target` is the core engine's plumbing preset (`lgas score --preset plumbing` with the campaign's service area), 2026-12-10. Ten leads: three hot (two with SMS consent, one without), two warm, two cool -> nurture (one email-only, one phone with consent, for the nurture sequence's text step), one out of area, one duplicate, one invalid.",
+  "campaignId": "plumbing-service-request",
+  "schemaVersion": 1,
+  "leads": [
+    {
+      "id": "burst-pipe-lsa",
+      "receivedAt": "2026-12-08T03:10:00Z",
+      "input": {
+        "source": "google_lsa",
+        "fields": {
+          "first_name": "Jordan",
+          "last_name": "Hale",
+          "phone": "+16145550111",
+          "email": "jordan.hale@example.com",
+          "zip": "43201",
+          "service_interest": "emergency",
+          "message": "Burst pipe in the basement, water flooding the floor",
+          "active_leak": true,
+          "property_type": "single_family",
+          "customer_type": "homeowner",
+          "sms_consent": true
+        },
+        "attribution": {
+          "utmSource": "google",
+          "utmMedium": "lsa"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 77,
+          "tier": "hot",
+          "route": "auto_dispatch"
+        }
+      }
+    },
+    {
+      "id": "sewer-backup-pm-referral",
+      "receivedAt": "2026-12-08T14:20:00Z",
+      "input": {
+        "source": "partner_referral",
+        "fields": {
+          "first_name": "Casey",
+          "last_name": "Ng",
+          "phone": "+16145550112",
+          "email": "casey.ng@example.com",
+          "zip": "43206",
+          "service_interest": "sewer_line",
+          "message": "Sewer backup in a 6-unit building, tenants can't use toilets",
+          "property_type": "multi_family",
+          "customer_type": "property_manager",
+          "drain_location": "main_line",
+          "sms_consent": true
+        },
+        "attribution": {
+          "utmSource": "partner",
+          "utmMedium": "referral"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 82,
+          "tier": "hot",
+          "route": "auto_dispatch"
+        }
+      }
+    },
+    {
+      "id": "leak-no-consent-lsa",
+      "receivedAt": "2026-12-08T15:05:00Z",
+      "input": {
+        "source": "google_lsa",
+        "fields": {
+          "first_name": "Riley",
+          "phone": "+16145550113",
+          "zip": "43204",
+          "service_interest": "leak_repair",
+          "message": "Leak under the kitchen sink, dripping into the cabinet",
+          "active_leak": true,
+          "property_type": "single_family"
+        },
+        "attribution": {
+          "utmSource": "google",
+          "utmMedium": "lsa"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 77,
+          "tier": "hot",
+          "route": "auto_dispatch"
+        }
+      }
+    },
+    {
+      "id": "water-heater-web",
+      "receivedAt": "2026-12-08T16:40:00Z",
+      "input": {
+        "source": "web_form",
+        "fields": {
+          "first_name": "Sam",
+          "last_name": "Ortiz",
+          "phone": "+16145550114",
+          "email": "sam.ortiz@example.com",
+          "zip": "43209",
+          "service_interest": "water_heater",
+          "water_heater_type": "tank_gas",
+          "water_heater_age_years": 13,
+          "message": "Thinking about replacing our old tank water heater",
+          "property_type": "single_family",
+          "customer_type": "homeowner",
+          "sms_consent": true
+        },
+        "attribution": {
+          "utmSource": "google",
+          "utmMedium": "cpc",
+          "utmCampaign": "water-heater"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 73,
+          "tier": "warm",
+          "route": "manual_review"
+        }
+      }
+    },
+    {
+      "id": "drain-paid-social",
+      "receivedAt": "2026-12-08T18:00:00Z",
+      "input": {
+        "source": "facebook_paid",
+        "fields": {
+          "first_name": "Taylor",
+          "email": "taylor.b@example.com",
+          "zip": "43211",
+          "service_interest": "drain_cleaning",
+          "drain_location": "bathroom",
+          "message": "Slow shower drain"
+        },
+        "attribution": {
+          "utmSource": "facebook",
+          "utmMedium": "paid_social"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 67,
+          "tier": "warm",
+          "route": "manual_review"
+        }
+      }
+    },
+    {
+      "id": "fixture-import-nurture",
+      "receivedAt": "2026-12-08T19:30:00Z",
+      "input": {
+        "source": "import",
+        "fields": {
+          "email": "pat.k@example.com",
+          "message": "Interested in a quote sometime"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 41,
+          "tier": "cool",
+          "route": "nurture"
+        }
+      }
+    },
+    {
+      "id": "phone-import-nurture-sms",
+      "receivedAt": "2026-12-08T20:10:00Z",
+      "input": {
+        "source": "import",
+        "fields": {
+          "phone": "+16145550117",
+          "message": "Maybe a new faucet later this year",
+          "sms_consent": true
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 41,
+          "tier": "cool",
+          "route": "nurture"
+        }
+      }
+    },
+    {
+      "id": "out-of-area-web",
+      "receivedAt": "2026-12-08T21:00:00Z",
+      "input": {
+        "source": "web_form",
+        "fields": {
+          "first_name": "Drew",
+          "phone": "+16145550118",
+          "email": "drew.m@example.com",
+          "zip": "44101",
+          "service_interest": "drain_cleaning",
+          "sms_consent": true
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 44,
+          "tier": "rejected",
+          "route": "rejected",
+          "rule": "out_of_service_area"
+        }
+      }
+    },
+    {
+      "id": "duplicate-of-burst-pipe",
+      "receivedAt": "2026-12-08T03:14:00Z",
+      "input": {
+        "source": "google_lsa",
+        "fields": {
+          "first_name": "Jordan",
+          "phone": "+16145550111",
+          "zip": "43201",
+          "service_interest": "emergency",
+          "message": "Calling again, water is still coming in"
+        },
+        "attribution": {
+          "utmSource": "google",
+          "utmMedium": "lsa"
+        }
+      },
+      "expected": {
+        "intake": "deduped"
+      }
+    },
+    {
+      "id": "invalid-no-identity",
+      "receivedAt": "2026-12-08T22:00:00Z",
+      "input": {
+        "source": "web_form",
+        "fields": {
+          "first_name": "Lee",
+          "zip": "43201",
+          "service_interest": "leak_repair"
+        }
+      },
+      "expected": {
+        "intake": "invalid"
+      }
+    }
+  ]
+}

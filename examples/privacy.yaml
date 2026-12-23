@@ -1,0 +1,11 @@
+# Engine mode: retention. Merge into lead-platform.yaml.
+# Leads older than this are erased (contact data, messages, notes), unless they texted since or have a visit ahead.
+# It runs at start and hourly. Without this block everything is kept. Erasing cannot be undone.
+retention:
+  days: 730
+  tenants:
+    11111111-1111-4111-8111-111111111111: 365   # overrides `days` for one tenant
+
+# Export and erasure on request need no config (admin key only):
+#   POST /v1/actions/lead.export  {"email": "sam@example.com"}
+#   POST /v1/actions/lead.erase   {"phone": "+15125550142"}

@@ -1,0 +1,60 @@
+{
+  "key": "hvac-nurture",
+  "version": 1,
+  "name": "HVAC lead nurture (3 weeks)",
+  "purpose": "nurture",
+  "vertical": "hvac",
+  "stopOn": [
+    "replied",
+    "booked",
+    "unsubscribed",
+    "lead_closed"
+  ],
+  "steps": [
+    {
+      "id": "nurture-1-email",
+      "wait": {
+        "after": "P1D"
+      },
+      "channel": "email",
+      "template": "lead-nurture",
+      "label": "Day 1: thanks and offer to help"
+    },
+    {
+      "id": "nurture-2-sms",
+      "wait": {
+        "after": "P2D"
+      },
+      "channel": "sms",
+      "template": "lead-nurture",
+      "label": "Day 3: check-in text"
+    },
+    {
+      "id": "nurture-3-email",
+      "wait": {
+        "after": "P5D"
+      },
+      "channel": "email",
+      "template": "lead-nurture",
+      "label": "Day 8: seasonal readiness"
+    },
+    {
+      "id": "nurture-4-sms",
+      "wait": {
+        "after": "P7D"
+      },
+      "channel": "sms",
+      "template": "lead-nurture",
+      "label": "Day 15: tune-up tip"
+    },
+    {
+      "id": "nurture-5-email",
+      "wait": {
+        "after": "P6D"
+      },
+      "channel": "email",
+      "template": "lead-nurture",
+      "label": "Day 21: last note"
+    }
+  ]
+}

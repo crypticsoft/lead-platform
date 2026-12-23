@@ -1,0 +1,91 @@
+# The platform default, expressed in the one rule language. Values are 0-100 (the reference's 0-1 factors x 100);
+# weights are integers (the reference's 0.30 / 0.25 / ... x 100). Weighted mean, rounded half up, in integers.
+id: generic@1
+params:
+  weights: { serviceType: 30, location: 25, budget: 20, urgency: 15, history: 10, source: 10 }
+  thresholds: { hot: 80, warm: 60, cool: 35, rejected: 0 }
+  serviceArea: []   # ZIPs the campaign serves; empty means "no constraint"
+  emergencyKeywords: [emergency, urgent, asap, same-day, burst, no heat, no ac]
+  highIntentSources: [google_lsa, partner_referral, emergency_call, api]
+  queues:
+    autoDispatch: lead-auto-dispatch
+    manualReview: lead-manual-review
+    nurture: lead-nurture
+    rejected: lead-rejected
+    requalify: lead-requalify
+
+scoring:
+  combine: weighted
+  terms:
+    - id: serviceTypeMatch
+      label: serviceType
+      weight: $params.weights.serviceType
+      cases:
+        - { when: { serviceInterest: { exists: true } }, value: 85 }
+      default: 35
+    - id: locationMatch
+      label: location
+      weight: $params.weights.location
+      cases:
+        - { when: { zip: { not_in: $params.serviceArea } }, value: 0, hard: out_of_service_area, reason: Outside the service area }
+        - { when: { zip: { exists: true } }, value: 90 }
+        - { when: { city: { exists: true } }, value: 70 }
+      default: 45
+    - id: budgetFit
+      label: budget
+      weight: $params.weights.budget
+      cases:
+        - { when: { budget: { gte: 5000 } }, value: 100 }
+        - { when: { budget: { gte: 1500 } }, value: 80 }
+        - { when: { budget: { gte: 500 } }, value: 60 }
+        - { when: { budget: { is_number: true } }, value: 30 }
+      default: 40
+    - id: urgencyLevel
+      label: urgency
+      weight: $params.weights.urgency
+      cases:
+        - { when: { message: { contains_any: $params.emergencyKeywords } }, value: 100 }
+        - { when: { message: { exists: true } }, value: 50 }
+      default: 40
+    - id: customerHistory
+      label: history
+      weight: $params.weights.history
+      cases:
+        - { when: { source: { contains_any: [referral, partner] } }, value: 90 }
+      default: 50
+    - id: sourceBonus
+      label: source
+      weight: $params.weights.source
+      cases:
+        - { when: { source: { contains_any: [referral] } }, value: 100 }
+        - { when: { source: { contains_any: [google_lsa, emergency] } }, value: 90 }
+        - { when: { source: { contains_any: [organic, direct] } }, value: 70 }
+        - { when: { source: { contains_any: [yelp, angi, thumbtack] } }, value: 65 }
+        - { when: { source: { contains_any: [facebook, cpc, paid] } }, value: 50 }
+        - { when: { source: { contains_any: [import, cold] } }, value: 25 }
+      default: 40
+
+tiers:
+  ladder:
+    - { tier: hot, min: $params.thresholds.hot }
+    - { tier: warm, min: $params.thresholds.warm }
+    - { tier: cool, min: $params.thresholds.cool }
+  floor: $params.thresholds.rejected   # at or below: rejected; between floor and cool: requalify
+
+routing:   # disqualifiers first, then the first matching rule, then the fallback
+  - { id: hard-reject, when: { hardRule: { exists: true } }, kind: rejected, queue: $params.queues.rejected }
+  - { id: below-floor, when: { tier: { eq: rejected } }, kind: rejected, queue: $params.queues.rejected }
+  - id: hot-high-intent
+    when: { all: [{ tier: { eq: hot } }, { source: { contains_any: $params.highIntentSources } }] }
+    kind: auto_dispatch
+    queue: $params.queues.autoDispatch
+  - { id: review, when: { tier: { in: [hot, warm] } }, kind: manual_review, queue: $params.queues.manualReview, manualReview: true }
+  - { id: requalify, when: { tier: { eq: requalify } }, kind: requalify, queue: $params.queues.requalify }
+  - { id: nurture, kind: nurture, queue: $params.queues.nurture }
+
+flags:
+  recurringServiceCandidate:
+    any:
+      - { serviceInterest: { contains_any: [hvac_maintenance, pest_control, lawn_care, pool_maintenance, maintenance, regular, annual, seasonal] } }
+      - { customerType: { in: [property_manager, landlord, owner] } }
+      - { propertyAge: { gt: 5 } }

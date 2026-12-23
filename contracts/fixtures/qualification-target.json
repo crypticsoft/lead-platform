@@ -1,0 +1,3742 @@
+{
+ "source": "lgas contracts 0.31.0, qualify_lead with all fixes",
+ "cases": [
+  {
+   "id": "hvac:hot-emergency-lsa",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "google_lsa",
+    "serviceInterest": "emergency",
+    "budget": 2500,
+    "message": "No AC and it is 112 outside, need someone today",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 85,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=1",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "hvac:warm-replacement-web",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "replacement",
+    "budget": 9000,
+    "message": "Looking to replace a 15 year old unit before next summer",
+    "customFields": {
+     "zip": "85338"
+    }
+   },
+   "target": {
+    "score": 77,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "hvac:maintenance-paid-social",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "facebook_paid",
+    "serviceInterest": "maintenance",
+    "message": "Tune-up sometime this fall",
+    "customFields": {
+     "zip": "85340"
+    }
+   },
+   "target": {
+    "score": 67,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.4",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.5"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.4,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.5
+    },
+    "recurringServiceCandidate": true,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "hvac:voice-phone-only",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "voice",
+    "serviceInterest": "repair",
+    "message": "Furnace out, house is cold",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 73,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.4",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.4,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "hvac:cold-import-low-signal",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "import",
+    "message": "Send me your prices"
+   },
+   "target": {
+    "score": 41,
+    "tier": "cool",
+    "route": {
+     "kind": "nurture",
+     "queue": "lead-nurture",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.45",
+     "budget=0.4",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.25"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.45,
+     "budgetFit": 0.4,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.25
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "hvac:out-of-area",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "customFields": {
+     "zip": "85001"
+    }
+   },
+   "target": {
+    "score": 44,
+    "tier": "rejected",
+    "route": {
+     "kind": "rejected",
+     "queue": "lead-rejected",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0",
+     "budget=0.4",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.0,
+     "budgetFit": 0.4,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": "out_of_service_area"
+   }
+  },
+  {
+   "id": "hvac:duplicate-of-hot-emergency",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "google_lsa",
+    "serviceInterest": "emergency",
+    "message": "Still no AC, calling again",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 77,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.4",
+     "urgency=1",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.4,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "hvac:property-manager-referral",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "partner_referral",
+    "serviceInterest": "maintenance",
+    "budget": 6000,
+    "message": "Need seasonal maintenance for 12 units",
+    "customFields": {
+     "zip": "85395",
+     "customerType": "property_manager"
+    }
+   },
+   "target": {
+    "score": 86,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.9",
+     "source=1"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.9,
+     "sourceBonus": 1.0
+    },
+    "recurringServiceCandidate": true,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "empty:hvac",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {},
+   "target": {
+    "score": 41,
+    "tier": "cool",
+    "route": {
+     "kind": "nurture",
+     "queue": "lead-nurture",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.45",
+     "budget=0.4",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.45,
+     "budgetFit": 0.4,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "empty:generic",
+   "vertical": "generic",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {},
+   "target": {
+    "score": 41,
+    "tier": "cool",
+    "route": {
+     "kind": "nurture",
+     "queue": "lead-nurture",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.45",
+     "budget=0.4",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.45,
+     "budgetFit": 0.4,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:-1",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": -1,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 64,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.3",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.3,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:0",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 0,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 64,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.3",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.3,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:499",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 499,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 64,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.3",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.3,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:500",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 500,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:1499",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1499,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:1500",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1500,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 73,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:4999",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 4999,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 73,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:5000",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 5000,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 77,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:100000",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 100000,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 77,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "budget:missing",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 66,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.4",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.4,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:referral",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "referral",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 93,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.9",
+     "source=1"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.9,
+     "sourceBonus": 1.0
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:partner_referral",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "partner_referral",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 93,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.9",
+     "source=1"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.9,
+     "sourceBonus": 1.0
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:google_lsa",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "google_lsa",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 88,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:Google_LSA",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "Google_LSA",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 88,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:emergency_call",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "emergency_call",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 88,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:organic",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "organic",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 86,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.7"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.7
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:direct",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "direct",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 86,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.7"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.7
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:yelp",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "yelp",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 86,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.65"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.65
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:angi",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "angi",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 86,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.65"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.65
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:thumbtack",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "thumbtack",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 86,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.65"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.65
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:facebook",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "facebook",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 85,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.5"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.5
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:cpc",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "cpc",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 85,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.5"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.5
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:paid_social",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "paid_social",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 85,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.5"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.5
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:import",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "import",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 82,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.25"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.25
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:cold_list",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "cold_list",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 82,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.25"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.25
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:web_form",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 84,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:api",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "api",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 84,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:mystery_source",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "mystery_source",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 84,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "source:missing",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "location:zip",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "location:serviceZip",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "serviceZip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "location:city",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "city": "Surprise"
+    }
+   },
+   "target": {
+    "score": 65,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.7",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.7,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "location:serviceCity",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "serviceCity": "Surprise"
+    }
+   },
+   "target": {
+    "score": 65,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.7",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.7,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "location:none",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {}
+   },
+   "target": {
+    "score": 59,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.45",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.45,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "location:zip-out-of-area",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "90210"
+    }
+   },
+   "target": {
+    "score": 49,
+    "tier": "rejected",
+    "route": {
+     "kind": "rejected",
+     "queue": "lead-rejected",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.0,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": "out_of_service_area"
+   }
+  },
+  {
+   "id": "location:zip-and-city",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326",
+     "city": "Surprise"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "urgency:none",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 68,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "urgency:empty",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "customFields": {
+     "zip": "85326"
+    },
+    "message": ""
+   },
+   "target": {
+    "score": 68,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "urgency:no-ac",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "customFields": {
+     "zip": "85326"
+    },
+    "message": "NO AC at all"
+   },
+   "target": {
+    "score": 76,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "urgency:hvac-keyword",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "customFields": {
+     "zip": "85326"
+    },
+    "message": "furnace out tonight"
+   },
+   "target": {
+    "score": 76,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "urgency:generic-word-urgent",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "customFields": {
+     "zip": "85326"
+    },
+    "message": "urgent please"
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "urgency:plain",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "customFields": {
+     "zip": "85326"
+    },
+    "message": "quote please"
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "service:none",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 56,
+    "tier": "cool",
+    "route": {
+     "kind": "nurture",
+     "queue": "lead-nurture",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "service:blank",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    },
+    "serviceInterest": "   "
+   },
+   "target": {
+    "score": 56,
+    "tier": "cool",
+    "route": {
+     "kind": "nurture",
+     "queue": "lead-nurture",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "service:text",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    },
+    "serviceInterest": "Roof inspection"
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:generic:emergency same-day",
+   "vertical": "generic",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "emergency same-day",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 80,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:plumbing:burst pipe in the kitchen",
+   "vertical": "plumbing",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "burst pipe in the kitchen",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 80,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:plumbing:no ac",
+   "vertical": "plumbing",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 73,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:electrical:urgent",
+   "vertical": "electrical",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "urgent",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 80,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:roofing:leak",
+   "vertical": "roofing",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "leak",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 73,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:pest_control:asap",
+   "vertical": "pest_control",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "asap",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 80,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "vertical:unknown_vertical:emergency",
+   "vertical": "unknown_vertical",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 2500,
+    "message": "emergency",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 80,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=1",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:maintenance-keyword",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "HVAC maintenance plan",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": true,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:annual",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "Annual tune-up",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": true,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:landlord-cased",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326",
+     "customerType": "Landlord"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": true,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:renter",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326",
+     "customerType": "renter"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:aged-property-6",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326",
+     "propertyAge": 6
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": true,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:aged-property-5",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326",
+     "propertyAge": 5
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "recurring:aged-property-string",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 1200,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326",
+     "propertyAge": "12"
+    }
+   },
+   "target": {
+    "score": 70,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "rounding:0",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "partner_referral",
+    "serviceInterest": "repair",
+    "budget": 1500,
+    "message": "Need seasonal maintenance for 12 units",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 82,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.8",
+     "urgency=0.5",
+     "history=0.9",
+     "source=1"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.8,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.9,
+     "sourceBonus": 1.0
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "rounding:1",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "partner_referral",
+    "serviceInterest": "repair",
+    "budget": 500,
+    "message": "Need seasonal maintenance for 12 units",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 79,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=0.6",
+     "urgency=0.5",
+     "history=0.9",
+     "source=1"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 0.6,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.9,
+     "sourceBonus": 1.0
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "rounding:2",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 5000,
+    "message": "Need seasonal maintenance for 12 units",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 77,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "rounding:3",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "google_lsa",
+    "serviceInterest": "repair",
+    "budget": 5000,
+    "message": "Need seasonal maintenance for 12 units",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 81,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "ceiling:best-lead",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "partner_referral",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "target": {
+    "score": 93,
+    "tier": "hot",
+    "route": {
+     "kind": "auto_dispatch",
+     "queue": "lead-auto-dispatch",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.9",
+     "source=1"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.9,
+     "sourceBonus": 1.0
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "calibration:higher-hot-threshold",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "google_lsa",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "no ac",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "calibration": {
+    "thresholds": {
+     "hot": 95,
+     "warm": 80,
+     "cool": 50
+    }
+   },
+   "target": {
+    "score": 88,
+    "tier": "warm",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=1",
+     "history=0.5",
+     "source=0.9"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 1,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.9
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "calibration:requalify-band",
+   "vertical": "generic",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "cold_list",
+    "budget": 1
+   },
+   "calibration": {
+    "thresholds": {
+     "hot": 80,
+     "warm": 60,
+     "cool": 50,
+     "rejected": 0
+    }
+   },
+   "target": {
+    "score": 37,
+    "tier": "requalify",
+    "route": {
+     "kind": "requalify",
+     "queue": "lead-requalify",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.45",
+     "budget=0.3",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.25"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.45,
+     "budgetFit": 0.3,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.25
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "calibration:rejected-threshold",
+   "vertical": "generic",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "cold_list",
+    "budget": 1
+   },
+   "calibration": {
+    "thresholds": {
+     "hot": 90,
+     "warm": 70,
+     "cool": 60,
+     "rejected": 45
+    }
+   },
+   "target": {
+    "score": 37,
+    "tier": "rejected",
+    "route": {
+     "kind": "rejected",
+     "queue": "lead-rejected",
+     "requiresManualReview": false
+    },
+    "reasons": [
+     "serviceType=0.35",
+     "location=0.45",
+     "budget=0.3",
+     "urgency=0.4",
+     "history=0.5",
+     "source=0.25"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.35,
+     "locationMatch": 0.45,
+     "budgetFit": 0.3,
+     "urgencyLevel": 0.4,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.25
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  },
+  {
+   "id": "calibration:reweighted",
+   "vertical": "hvac",
+   "serviceAreaZips": [
+    "85326",
+    "85396",
+    "85338",
+    "85340",
+    "85355",
+    "85395"
+   ],
+   "lead": {
+    "source": "web_form",
+    "serviceInterest": "repair",
+    "budget": 9000,
+    "message": "quote please",
+    "customFields": {
+     "zip": "85326"
+    }
+   },
+   "calibration": {
+    "weights": {
+     "budgetFit": 0.5
+    }
+   },
+   "target": {
+    "score": 82,
+    "tier": "hot",
+    "route": {
+     "kind": "manual_review",
+     "queue": "lead-manual-review",
+     "requiresManualReview": true
+    },
+    "reasons": [
+     "serviceType=0.85",
+     "location=0.9",
+     "budget=1",
+     "urgency=0.5",
+     "history=0.5",
+     "source=0.4"
+    ],
+    "breakdown": {
+     "serviceTypeMatch": 0.85,
+     "locationMatch": 0.9,
+     "budgetFit": 1,
+     "urgencyLevel": 0.5,
+     "customerHistory": 0.5,
+     "sourceBonus": 0.4
+    },
+    "recurringServiceCandidate": false,
+    "hardRule": null
+   }
+  }
+ ]
+}

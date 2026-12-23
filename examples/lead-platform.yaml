@@ -1,0 +1,29 @@
+# Relay mode: one container, one file. ${VAR} comes from the environment; a missing one stops boot, naming the variable.
+server:
+  port: ${PORT:-8080}
+  hashSalt: ${LP_HASH_SALT}
+  adminKey: ${LP_ADMIN_KEY}            # enables /v1/doctor and /v1/jobs
+  corsOrigins: ["https://example.com"]
+delivery: { timeout: 10s, retryBase: 30s, maxAttempts: 8, drainTimeout: 8s }
+spool: { path: ./data/spool.jsonl }    # without it, queued deliveries are lost on restart
+plugins: ./plugins                     # agent-written adapters
+campaigns: [./campaign.json]
+sources:
+  website:
+    preset: generic
+    campaign: hvac_quote_request
+    auth: { apiKey: ${WEBSITE_KEY} }
+  google-ads:
+    preset: google-ads-lead-form
+    campaign: hvac_quote_request
+    auth: { bodyKey: { value: ${GOOGLE_ADS_KEY} } }
+    mapping: { first_name: first_name, phone: phone, zip: zip, service: service, urgency: urgency }
+destinations:
+  crm: { url: ${CRM_WEBHOOK_URL}, secret: ${CRM_WEBHOOK_SECRET}, mode: async }          # kind defaults to webhook
+  audit: { kind: log }
+routes:                                # campaign destination id -> destinations above
+  dispatch: [crm, audit]
+  book_visit: [crm]
+  callback: [crm]
+  drip: [crm]
+  review: [crm, audit]

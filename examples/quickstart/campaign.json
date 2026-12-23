@@ -1,0 +1,417 @@
+{
+  "id": "hvac_quote_request",
+  "version": "1.4.0",
+  "name": "Heating & Cooling – Free Quote",
+  "vertical": "home_services",
+  "locale": "en-US",
+  "defaultCountryCallingCode": "1",
+  "fields": [
+    {
+      "key": "first_name",
+      "label": "First name",
+      "type": "text",
+      "required": true,
+      "pii": "contact",
+      "max": 80
+    },
+    {
+      "key": "phone",
+      "label": "Mobile phone",
+      "type": "phone",
+      "required": true,
+      "pii": "contact"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "email",
+      "required": false,
+      "pii": "contact"
+    },
+    {
+      "key": "zip",
+      "label": "ZIP code",
+      "type": "postal_code",
+      "required": true,
+      "pii": "contact",
+      "pattern": "^\\d{5}$",
+      "description": "5-digit US ZIP of the service address."
+    },
+    {
+      "key": "service",
+      "label": "Service needed",
+      "type": "enum",
+      "required": true,
+      "pii": "none",
+      "options": [
+        {
+          "value": "ac_repair",
+          "label": "AC repair"
+        },
+        {
+          "value": "furnace_repair",
+          "label": "Furnace repair"
+        },
+        {
+          "value": "install",
+          "label": "New system install"
+        },
+        {
+          "value": "maintenance",
+          "label": "Tune-up"
+        }
+      ]
+    },
+    {
+      "key": "urgency",
+      "label": "How soon?",
+      "type": "enum",
+      "required": true,
+      "pii": "none",
+      "options": [
+        {
+          "value": "emergency",
+          "label": "Emergency – today"
+        },
+        {
+          "value": "this_week",
+          "label": "This week"
+        },
+        {
+          "value": "flexible",
+          "label": "Flexible"
+        }
+      ]
+    },
+    {
+      "key": "homeowner",
+      "label": "I own this home",
+      "type": "boolean",
+      "required": true,
+      "pii": "none"
+    },
+    {
+      "key": "system_age_years",
+      "label": "System age (years)",
+      "type": "number",
+      "required": false,
+      "pii": "none",
+      "min": 0,
+      "max": 80
+    },
+    {
+      "key": "details",
+      "label": "Anything else?",
+      "type": "longtext",
+      "required": false,
+      "pii": "none",
+      "max": 1000
+    }
+  ],
+  "consent": [
+    {
+      "id": "sms_calls",
+      "purpose": "sms",
+      "required": true,
+      "textVersion": "tcpa-2026-03",
+      "text": "By checking this box I agree to receive calls and texts, including by autodialer, at the number provided. Consent is not a condition of purchase. Msg & data rates may apply.",
+      "regimes": [
+        "tcpa"
+      ]
+    }
+  ],
+  "compliance": {
+    "regimes": [
+      "tcpa",
+      "ccpa"
+    ],
+    "retentionDays": 365
+  },
+  "scoring": {
+    "combine": "points",
+    "max": 100,
+    "terms": [
+      {
+        "id": "emergency",
+        "cases": [
+          {
+            "when": {
+              "fields.urgency": {
+                "eq": "emergency"
+              }
+            },
+            "value": 40,
+            "reason": "Same-day need"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "this_week",
+        "cases": [
+          {
+            "when": {
+              "fields.urgency": {
+                "eq": "this_week"
+              }
+            },
+            "value": 20,
+            "reason": "Near-term need"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "install",
+        "cases": [
+          {
+            "when": {
+              "fields.service": {
+                "eq": "install"
+              }
+            },
+            "value": 30,
+            "reason": "High-ticket job"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "repair",
+        "cases": [
+          {
+            "when": {
+              "fields.service": {
+                "in": [
+                  "ac_repair",
+                  "furnace_repair"
+                ]
+              }
+            },
+            "value": 15,
+            "reason": "Repair job"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "homeowner",
+        "cases": [
+          {
+            "when": {
+              "fields.homeowner": {
+                "eq": true
+              }
+            },
+            "value": 20,
+            "reason": "Decision maker"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "old_system",
+        "cases": [
+          {
+            "when": {
+              "fields.system_age_years": {
+                "gte": 12
+              }
+            },
+            "value": 10,
+            "reason": "Replacement likely"
+          }
+        ],
+        "default": 0
+      }
+    ],
+    "disqualifiers": [
+      {
+        "id": "out_of_area",
+        "when": {
+          "not": {
+            "fields.zip": {
+              "matches": "^(787|786|733)\\d{2}$"
+            }
+          }
+        },
+        "reasonCode": "DQ_OUT_OF_SERVICE_AREA",
+        "severity": "hard"
+      },
+      {
+        "id": "renter_install",
+        "when": {
+          "all": [
+            {
+              "fields.homeowner": {
+                "eq": false
+              }
+            },
+            {
+              "fields.service": {
+                "eq": "install"
+              }
+            }
+          ]
+        },
+        "reasonCode": "DQ_REVIEW_RENTER_INSTALL",
+        "severity": "soft"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "hot",
+        "min": 60
+      },
+      {
+        "id": "warm",
+        "min": 30
+      },
+      {
+        "id": "cold",
+        "min": 0
+      }
+    ],
+    "enrichment": {
+      "enabled": false,
+      "maxAdjustment": 0,
+      "minConfidence": 1,
+      "allowedFields": []
+    }
+  },
+  "sla": [
+    {
+      "id": "now",
+      "firstResponseMinutes": 2,
+      "businessHoursOnly": false,
+      "escalateTo": "dispatch_lead"
+    },
+    {
+      "id": "same_day",
+      "firstResponseMinutes": 60,
+      "businessHoursOnly": true
+    },
+    {
+      "id": "standard",
+      "firstResponseMinutes": 1440,
+      "businessHoursOnly": true
+    }
+  ],
+  "routing": {
+    "destinations": [
+      {
+        "id": "dispatch",
+        "kind": "sales_pod",
+        "label": "Emergency dispatch",
+        "slaTier": "now",
+        "target": {
+          "type": "webhook",
+          "ref": "hook:dispatch-pager"
+        }
+      },
+      {
+        "id": "book_visit",
+        "kind": "calendar",
+        "label": "Self-book estimate visit",
+        "slaTier": "same_day",
+        "target": {
+          "type": "calendar",
+          "ref": "cal:estimators"
+        }
+      },
+      {
+        "id": "callback",
+        "kind": "sales_pod",
+        "label": "Office callback queue",
+        "slaTier": "same_day",
+        "target": {
+          "type": "crm_queue",
+          "ref": "queue:office"
+        }
+      },
+      {
+        "id": "drip",
+        "kind": "nurture",
+        "label": "Seasonal tune-up drip",
+        "slaTier": "standard",
+        "target": {
+          "type": "email_sequence",
+          "ref": "seq:tuneup"
+        }
+      },
+      {
+        "id": "review",
+        "kind": "manual_review",
+        "label": "Office manager review",
+        "slaTier": "same_day",
+        "target": {
+          "type": "crm_queue",
+          "ref": "queue:review"
+        }
+      },
+      {
+        "id": "reject",
+        "kind": "reject",
+        "label": "Rejected",
+        "target": {
+          "type": "none",
+          "ref": ""
+        }
+      }
+    ],
+    "rules": [
+      {
+        "id": "emergency_dispatch",
+        "when": {
+          "fields.urgency": {
+            "eq": "emergency"
+          }
+        },
+        "destination": "dispatch",
+        "reasonCode": "RT_EMERGENCY_DISPATCH"
+      },
+      {
+        "id": "install_book",
+        "when": {
+          "all": [
+            {
+              "fields.service": {
+                "eq": "install"
+              }
+            },
+            {
+              "derived.tier": {
+                "in": [
+                  "hot",
+                  "warm"
+                ]
+              }
+            }
+          ]
+        },
+        "destination": "book_visit",
+        "reasonCode": "RT_INSTALL_SELF_BOOK"
+      },
+      {
+        "id": "warm_callback",
+        "when": {
+          "derived.tier": {
+            "in": [
+              "hot",
+              "warm"
+            ]
+          }
+        },
+        "destination": "callback",
+        "reasonCode": "RT_CALLBACK"
+      }
+    ],
+    "fallback": "drip"
+  },
+  "antiAbuse": {
+    "honeypotField": "fax_number",
+    "minFillMs": 1500,
+    "disposableEmail": "reject",
+    "maxPerIpPerHour": 5
+  }
+}

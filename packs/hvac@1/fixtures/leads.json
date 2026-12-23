@@ -1,0 +1,346 @@
+{
+  "description": "Golden HVAC leads. `expected.intake` is the core's intake verdict. `expected.reference` is the reference engine's output, filled by scripts/reference_scores.py. `expected.target` is derived by scripts/reference_scores.py target(): the reference engine plus the documented fixes (normalized weights, out-of-area hard reject).",
+  "campaignId": "hvac-service-request",
+  "schemaVersion": 1,
+  "leads": [
+    {
+      "id": "hot-emergency-lsa",
+      "receivedAt": "2026-07-14T21:05:00Z",
+      "input": {
+        "source": "google_lsa",
+        "fields": {
+          "first_name": "Alex",
+          "last_name": "Rivera",
+          "phone": "+16235550101",
+          "email": "alex.rivera@example.com",
+          "zip": "85326",
+          "service_interest": "emergency",
+          "message": "No AC and it is 112 outside, need someone today",
+          "budget": 2500,
+          "sms_consent": true
+        },
+        "attribution": {
+          "utmSource": "google",
+          "utmMedium": "lsa"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 85,
+          "tier": "hot",
+          "route": "auto_dispatch",
+          "recurringServiceCandidate": false
+        },
+        "reference": {
+          "score": 93,
+          "tier": "hot",
+          "route": "auto_dispatch",
+          "recurringServiceCandidate": false,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 0.8,
+            "urgencyLevel": 1,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.9
+          }
+        }
+      }
+    },
+    {
+      "id": "warm-replacement-web",
+      "receivedAt": "2026-07-15T16:30:00Z",
+      "input": {
+        "source": "web_form",
+        "fields": {
+          "first_name": "Morgan",
+          "phone": "+16235550102",
+          "email": "morgan.lee@example.com",
+          "zip": "85338",
+          "service_interest": "replacement",
+          "system_age_years": 15,
+          "unit_type": "central_ac",
+          "message": "Looking to replace a 15 year old unit before next summer",
+          "budget": 9000,
+          "sms_consent": true
+        },
+        "attribution": {
+          "utmSource": "google",
+          "utmMedium": "cpc",
+          "utmCampaign": "ac-replacement",
+          "gclid": "test-gclid-0102"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 77,
+          "tier": "warm",
+          "route": "manual_review",
+          "recurringServiceCandidate": false
+        },
+        "reference": {
+          "score": 85,
+          "tier": "hot",
+          "route": "manual_review",
+          "recurringServiceCandidate": false,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 1,
+            "urgencyLevel": 0.5,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "maintenance-paid-social",
+      "receivedAt": "2026-07-15T18:10:00Z",
+      "input": {
+        "source": "facebook_paid",
+        "fields": {
+          "first_name": "Jordan",
+          "email": "jordan.p@example.com",
+          "zip": "85340",
+          "service_interest": "maintenance",
+          "message": "Tune-up sometime this fall"
+        },
+        "attribution": {
+          "utmSource": "facebook",
+          "utmMedium": "paid",
+          "fbclid": "test-fbclid-0103"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 67,
+          "tier": "warm",
+          "route": "manual_review",
+          "recurringServiceCandidate": true
+        },
+        "reference": {
+          "score": 74,
+          "tier": "warm",
+          "route": "manual_review",
+          "recurringServiceCandidate": true,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 0.4,
+            "urgencyLevel": 0.5,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-phone-only",
+      "receivedAt": "2026-07-16T04:45:00Z",
+      "input": {
+        "source": "voice",
+        "fields": {
+          "phone": "+16235550104",
+          "zip": "85326",
+          "service_interest": "repair",
+          "message": "Furnace out, house is cold"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 73,
+          "tier": "warm",
+          "route": "manual_review",
+          "recurringServiceCandidate": false
+        },
+        "notes": "No email: valid because phone satisfies the identity group. Received 21:45 America/Phoenix, inside quiet hours (20:00-08:00), so M5 must hold the SMS until 08:00 and create a rep task instead.",
+        "reference": {
+          "score": 80,
+          "tier": "hot",
+          "route": "manual_review",
+          "recurringServiceCandidate": false,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 0.4,
+            "urgencyLevel": 1,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "cold-import-low-signal",
+      "receivedAt": "2026-07-16T19:00:00Z",
+      "input": {
+        "source": "import",
+        "fields": {
+          "email": "sam.k@example.com",
+          "message": "Send me your prices"
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "reference": {
+          "score": 45,
+          "tier": "cool",
+          "route": "nurture",
+          "recurringServiceCandidate": false,
+          "breakdown": {
+            "serviceTypeMatch": 0.35,
+            "locationMatch": 0.45,
+            "budgetFit": 0.4,
+            "urgencyLevel": 0.5,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.25
+          }
+        },
+        "target": {
+          "score": 41,
+          "tier": "cool",
+          "route": "nurture",
+          "recurringServiceCandidate": false
+        }
+      }
+    },
+    {
+      "id": "out-of-area",
+      "receivedAt": "2026-07-16T17:00:00Z",
+      "input": {
+        "source": "web_form",
+        "fields": {
+          "first_name": "Casey",
+          "phone": "+16025550105",
+          "email": "casey.n@example.com",
+          "zip": "85001",
+          "service_interest": "repair",
+          "sms_consent": true
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 44,
+          "tier": "rejected",
+          "route": "rejected",
+          "rule": "out_of_service_area",
+          "recurringServiceCandidate": false
+        },
+        "notes": "Intended deviation: the reference engine scores ZIP presence (0.9); M3 checks the service area and a hard rule rejects out-of-area leads.",
+        "reference": {
+          "score": 71,
+          "tier": "warm",
+          "route": "manual_review",
+          "recurringServiceCandidate": false,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 0.4,
+            "urgencyLevel": 0.4,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "duplicate-of-hot-emergency",
+      "receivedAt": "2026-07-14T21:20:00Z",
+      "duplicateOf": "hot-emergency-lsa",
+      "input": {
+        "source": "google_lsa",
+        "fields": {
+          "first_name": "Alex",
+          "phone": "(623) 555-0101",
+          "zip": "85326",
+          "service_interest": "emergency",
+          "message": "Still no AC, calling again"
+        }
+      },
+      "expected": {
+        "intake": "deduped",
+        "notes": "Same normalized phone within the same hour bucket as hot-emergency-lsa.",
+        "reference": {
+          "score": 85,
+          "tier": "hot",
+          "route": "auto_dispatch",
+          "recurringServiceCandidate": false,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 0.4,
+            "urgencyLevel": 1,
+            "customerHistory": 0.5,
+            "sourceBonus": 0.9
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid-no-identity",
+      "receivedAt": "2026-07-17T15:00:00Z",
+      "input": {
+        "source": "web_form",
+        "fields": {
+          "first_name": "Pat",
+          "zip": "85326",
+          "service_interest": "repair"
+        }
+      },
+      "expected": {
+        "intake": "invalid",
+        "errorField": "identity",
+        "notes": "Neither phone nor email: the P0 identity group is unsatisfied, rejected at the edge and again in the core."
+      }
+    },
+    {
+      "id": "property-manager-referral",
+      "receivedAt": "2026-07-18T15:30:00Z",
+      "input": {
+        "source": "partner_referral",
+        "fields": {
+          "first_name": "Riley",
+          "last_name": "Chen",
+          "phone": "+16235550108",
+          "email": "riley.chen@example.com",
+          "zip": "85395",
+          "service_interest": "maintenance",
+          "property_type": "multi_family",
+          "customer_type": "property_manager",
+          "message": "Need seasonal maintenance for 12 units",
+          "budget": 6000,
+          "sms_consent": true
+        }
+      },
+      "expected": {
+        "intake": "created",
+        "target": {
+          "score": 86,
+          "tier": "hot",
+          "route": "auto_dispatch",
+          "recurringServiceCandidate": true
+        },
+        "reference": {
+          "score": 94,
+          "tier": "hot",
+          "route": "auto_dispatch",
+          "recurringServiceCandidate": true,
+          "breakdown": {
+            "serviceTypeMatch": 0.85,
+            "locationMatch": 0.9,
+            "budgetFit": 1,
+            "urgencyLevel": 0.5,
+            "customerHistory": 0.9,
+            "sourceBonus": 1.0
+          }
+        }
+      }
+    }
+  ]
+}

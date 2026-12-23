@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "contracts" },
+    { "path": "kernel" },
+    { "path": "adapters" },
+    { "path": "cli" },
+    { "path": "engine" }
+  ]
+}
