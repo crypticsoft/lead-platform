@@ -19,7 +19,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^22.0.0",
-    "typescript": "^5.9.0",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
