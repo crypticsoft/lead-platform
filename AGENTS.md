@@ -12,7 +12,7 @@ pnpm smoke
 
 Success is the last line `smoke test passed`. Then tell the user the engine works and ask what they want to connect.
 
-- Needs Node 22+ (`node --version`). Use pnpm, never npm or yarn.
+- Needs Node 22.12+ (`node --version`). Use pnpm, never npm or yarn.
 - If `corepack enable` is not permitted, run `corepack pnpm <command>` instead of `pnpm <command>`.
 - `pnpm start:quickstart` is a long-running server on 127.0.0.1:8787: run it in the background and stop it when done.
 - No database, account or API key is needed for any step above.

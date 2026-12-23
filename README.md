@@ -7,7 +7,7 @@ routes it, records what happened to it (booked, won, lost, paid), and can report
 
 ## Install
 
-Needs Node 22 or newer. Nothing else: the database runs in-process.
+Needs Node 22.12 or newer. Nothing else: the database runs in-process.
 
 ```bash
 corepack enable
