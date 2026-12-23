@@ -1,0 +1,12 @@
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+# pnpm is covered by the "npm" ecosystem. Minor and patch updates arrive as one pull request; majors one each.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/" # the pnpm workspace root, with its lockfile
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
